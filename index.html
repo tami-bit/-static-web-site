@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生能量仪表盘</title>
+    <!-- 引入科技感字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 背景动态粒子层 -->
+    <div class="particles" id="particles"></div>
+
+    <main class="app-container">
+        <!-- 欢迎页 -->
+        <section class="screen welcome-screen active" id="welcomeScreen">
+            <div class="glass-card welcome-card">
+                <div class="logo">
+                    <div class="logo-ring"></div>
+                    <div class="logo-core">⚡</div>
+                </div>
+                <h1 class="main-title">人生能量仪表盘</h1>
+                <p class="subtitle">Life Energy Dashboard</p>
+                <p class="welcome-desc">
+                    8 个维度 · 1 套题 · 看清你今天的能量状态<br>
+                    幽默测评，科技呈现，一键解锁你的能量密码
+                </p>
+                <button class="btn-primary" id="startBtn">
+                    <span>开始测评</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 答题页 -->
+        <section class="screen quiz-screen" id="quizScreen">
+            <div class="glass-card quiz-card">
+                <!-- 顶部进度条 -->
+                <div class="quiz-header">
+                    <div class="progress-info">
+                        <span class="dimension-label" id="dimensionLabel">维度 1/8</span>
+                        <span class="progress-text" id="progressText">12%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- 题目区 -->
+                <div class="question-area">
+                    <div class="dimension-icon" id="dimensionIcon">🌙</div>
+                    <h2 class="question-title" id="questionTitle">题目加载中...</h2>
+                    <p class="question-subtitle" id="questionSubtitle">请选择一个最符合你现状的选项</p>
+                </div>
+
+                <!-- 选项区 -->
+                <div class="options-grid" id="optionsGrid">
+                    <!-- 选项由 JS 动态生成 -->
+                </div>
+
+                <!-- 维度得分提示 -->
+                <div class="score-hint" id="scoreHint">
+                    <span class="score-hint-label">该维度得分</span>
+                    <span class="score-hint-value" id="scoreHintValue">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section class="screen result-screen" id="resultScreen">
+            <div class="glass-card result-card">
+                <h2 class="result-title">能量扫描完成</h2>
+                
+                <!-- 综合得分能量环 -->
+                <div class="energy-ring-wrapper">
+                    <svg class="energy-ring" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00f2ff"/>
+                                <stop offset="100%" style="stop-color:#7000ff"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="100" cy="100" r="85"/>
+                        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="85"/>
+                    </svg>
+                    <div class="ring-content">
+                        <span class="total-score" id="totalScore">0</span>
+                        <span class="total-score-label">综合能量分</span>
+                    </div>
+                </div>
+
+                <!-- 人生形象 -->
+                <div class="life-avatar" id="lifeAvatar">
+                    <div class="avatar-glow" id="avatarGlow"></div>
+                    <div class="avatar-svg" id="avatarSvg">
+                        <!-- 由 JS 根据分数注入 SVG -->
+                    </div>
+                    <p class="avatar-caption" id="avatarCaption">能量形象生成中...</p>
+                </div>
+
+                <!-- 状态评价 -->
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-title" id="statusTitle">计算中...</span>
+                    <p class="status-desc" id="statusDesc">正在分析你的能量数据...</p>
+                </div>
+
+                <!-- 各维度得分条 -->
+                <div class="dimensions-breakdown" id="dimensionsBreakdown">
+                    <!-- 由 JS 生成 -->
+                </div>
+
+                <button class="btn-primary btn-restart" id="restartBtn">
+                    <span>重新测评</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
