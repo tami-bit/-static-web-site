@@ -21,3 +21,4 @@ dist/
 build/
 web.zip
 comment-*.md
+.wrangler/
