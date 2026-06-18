@@ -4,6 +4,5 @@
 name = "life-energy-dashboard"
 compatibility_date = "2024-01-01"
 
-[site]
-# 静态资源输出目录（本项目为纯静态，根目录即为输出目录）
-bucket = "."
+# Cloudflare Pages 静态站点输出目录（本项目为纯静态，根目录即为输出目录）
+pages_build_output_dir = "."
